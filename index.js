@@ -3,8 +3,9 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import userRoutes from "./routes/user.routes.js";
 import postRoutes from "./routes/post.routes.js";
-import cloudinary from "./cloudinary.js";
+import cloudinaryConfig from "./cloudinary.js";
 import fileRouter from "./routes/fileUploads.routes.js";
+import cloudinary from "cloudinary";
 
 const app = express();
 dotenv.config();
@@ -28,7 +29,7 @@ mongoose
   });
 
 //cloudinary config
-
+cloudinaryConfig();
 // eg of cloudinary upload
 const uploadImage = async () => {
   try {
@@ -44,10 +45,12 @@ const uploadImage = async () => {
     );
     console.log("Uploaded successfully", upload);
   } catch (error) {
+    console.log("not defined");
+
     console.log(error.message || "Could not upload Image ");
   }
 };
-// uploadImage();
+uploadImage();
 
 // delete image
 const deleteImage = async (public_id) => {
