@@ -10,7 +10,7 @@ const userScheme = new mongoose.Schema(
     gender: { type: String, enum: ["Male", "Female", "Other"], required: true },
     profileImage: { url: { type: String }, publicId: { type: String } },
     // for role based access control create role for now we have admin and user
-    Role: { type: String, enum: ["Admin", "User"], default: "User" },
+    // Role: { type: String, enum: ["Admin", "User"], default: "User" },
     passwordResetToken: String,
     passwordResetExpires: Date,
   },

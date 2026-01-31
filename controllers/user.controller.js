@@ -25,8 +25,9 @@ userController.getAllUsers = async (req, res) => {
 
 userController.createUser = async (req, res) => {
   try {
-    const { name, email, password, dateOfBirth, address, gender, role } =
-      req.body;
+    console.log("=========================");
+
+    const { name, email, password, dateOfBirth, address, gender } = req.body;
     console.log(req.file);
     if (
       !name ||
@@ -35,15 +36,15 @@ userController.createUser = async (req, res) => {
       !dateOfBirth ||
       !address ||
       !gender ||
-      !role ||
       !req.file
     ) {
       res
         .status(400)
         .json({ message: "All fields are required", success: false });
     }
-    if (email == (await userModel.findOne({ email: email }))) {
-      return res.status(409).json({ message: "User already exits" });
+    const existingUser = await userModel.findOne({ email });
+    if (existingUser) {
+      return res.status(409).json({ message: "User already exists" });
     }
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = bcrypt.hashSync(password, salt);
@@ -57,7 +58,6 @@ userController.createUser = async (req, res) => {
       dateOfBirth,
       address,
       gender,
-      role,
       profileImage: {
         url: req.file.path,
         publicId: req.file.filename,
@@ -66,6 +66,8 @@ userController.createUser = async (req, res) => {
     console.log(newUser);
 
     if (newUser) {
+      console.log("==============");
+
       res.status(201).json({ data: newUser, message: "New Users is created" });
     } else {
       res.status(404).json({ message: "No user is found..." });
@@ -75,6 +77,52 @@ userController.createUser = async (req, res) => {
   }
 };
 
+// updated user
+userController.updateUser = async (req, res) => {
+  console.log("updated user vitraa ko");
+  console.log("===============");
+
+  const id = req.params.id;
+  console.log(id);
+
+  const updatedUser = await userModel.findByIdAndUpdate(id, req.body, {
+    new: true,
+  });
+  console.log(updatedUser);
+  console.log("file is :", req.file);
+
+  if (!req.file) {
+    return res.status(400).json({
+      message: "no file uploaded",
+      sucess: false,
+    });
+  }
+  // delete the old image
+  if (updatedUser.profileImage.publicId) {
+    console.log("++++++++++++++++++++++++++++");
+    await cloudinary.v2.uploader.destroy(updatedUser.profileImage.publicId);
+  }
+  // updated the new image
+
+  console.log("________");
+
+  updatedUser.profileImage = {
+    url: req.file.path,
+    publicId: req.file.filename,
+  };
+  console.log(updatedUser.profileImage);
+
+  await updatedUser.save();
+  if (!updatedUser) {
+    return res.status(404).json({
+      message: "user not found",
+      sucess: false,
+    });
+  }
+  res.status(200).json({ message: "success" });
+};
+
+// delete the user
 userController.deleteUser = async (req, res) => {
   const id = req.params.id;
   try {
@@ -91,29 +139,29 @@ userController.deleteUser = async (req, res) => {
       .json({ message: error.message || "Something went wrong" });
   }
 };
-userController.updateUser = async (req, res) => {
-  const id = req.params.id;
-  const updatedUser = await userModel.findByIdAndUpdate(id, req.body, {
-    new: true,
-  });
-  if (!req.file) {
-    return res
-      .status(400)
-      .json({ message: "no file uploaded", success: false });
-  }
-  // delete the old image
-  if (!updatedUser.profileImage.publicId) {
-    await cloudinary.v2.uploader.destroy(updatedUser.profileImage.publicId);
-  }
+// userController.updateUser = async (req, res) => {
+//   const id = req.params.id;
+//   const updatedUser = await userModel.findByIdAndUpdate(id, req.body, {
+//     new: true,
+//   });
+//   if (!req.file) {
+//     return res
+//       .status(400)
+//       .json({ message: "no file uploaded", success: false });
+//   }
+//   // delete the old image
+//   if (!updatedUser.profileImage.publicId) {
+//     await cloudinary.v2.uploader.destroy(updatedUser.profileImage.publicId);
+//   }
 
-  // update new image
-  updatedUser.profileImage = {
-    url: req.file.path,
-    publicId: req.file.filename,
-  };
-  await updatedUser.save();
-  if (!updatedUser) {
-    return res.status(404).json({ message: "User not found", success: false });
-  }
-};
+//   // update new image
+//   updatedUser.profileImage = {
+//     url: req.file.path,
+//     publicId: req.file.filename,
+//   };
+//   await updatedUser.save();
+//   if (!updatedUser) {
+//     return res.status(404).json({ message: "User not found", success: false });
+//   }
+// };
 export default userController;

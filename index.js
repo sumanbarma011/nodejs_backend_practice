@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import userRoutes from "./routes/user.routes.js";
 import postRoutes from "./routes/post.routes.js";
-import cloudinaryConfig from "./cloudinary.js";
+// import cloudinaryConfig from "./cloudinary.js";
 import fileRouter from "./routes/fileUploads.routes.js";
 import cloudinary from "cloudinary";
 
@@ -29,12 +29,10 @@ mongoose
   });
 
 //cloudinary config
-cloudinaryConfig();
+// cloudinaryConfig();
 // eg of cloudinary upload
 const uploadImage = async () => {
   try {
-    console.log("===========");
-
     const upload = await cloudinary.v2.uploader.upload(
       "https://assets.bucketlistly.blog/sites/5adf778b6eabcc00190b75b1/content_entry5adf77af6eabcc00190b75b6/6075185986d092000b192d0a/files/best-free-travel-images-main-image-hd-op.jpg",
       {
@@ -45,12 +43,10 @@ const uploadImage = async () => {
     );
     console.log("Uploaded successfully", upload);
   } catch (error) {
-    console.log("not defined");
-
     console.log(error.message || "Could not upload Image ");
   }
 };
-uploadImage();
+// uploadImage();
 
 // delete image
 const deleteImage = async (public_id) => {
