@@ -3,8 +3,8 @@ import userController from "../controllers/user.controller.js";
 import authorization from "../middleware/auth.middleware.js";
 import authController from "../controllers/auth.controller.js";
 import upload from "../middleware/fileUpload.middleware.js";
-// import { authRole } from "../middleware/authRole.js";
-// import { authPremiss } from "../middleware/authPremiss.js";
+import { authRole } from "../middleware/authRole.js";
+import { authPremiss } from "../middleware/authPremiss.js";
 const router = express.Router();
 
 router.get("/", userController.getAllUsers);
@@ -13,12 +13,13 @@ router.get("/", userController.getAllUsers);
 router.post("/upload", upload.single("image"), userController.createUser);
 
 // yo role based wala ho
-// router.delete(
-//   "/:id",
-//   authRole("Admin"),
-//   authPremiss("DELETE"),
-//   userController.deleteUser,
-// );
+router.delete(
+  "/:id",
+  authorization,
+  authRole("Admin"),
+  authPremiss("DELETE"),
+  userController.deleteUser,
+);
 
 // login
 router.post("/login", authController.logIn);

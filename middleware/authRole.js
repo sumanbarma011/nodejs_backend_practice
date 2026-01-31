@@ -1,10 +1,20 @@
-export const authRole = (...role) => {
-  return (req, res, next) => {
-    const userRole = req.user.role;
-    if (!role.includes(userRole)) {
-      res.status(401).json({ message: "Access denied for this role" });
-    } else {
-      next();
-    }
-  };
+import userModel from "../models/user.models.js";
+
+//Validates that the logged-in user holds the specified role.
+export const authRole = (role) => {
+  try {
+    return async (req, res, next) => {
+      const user = await userModel.findById(req.user._id);
+      const userRole = user.role;
+      if (userRole === role) {
+        next();
+      } else {
+        res.status(401).json({ message: "Access Denied for this role" });
+      }
+    };
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: err.message || "Something went Wrong!!! " });
+  }
 };

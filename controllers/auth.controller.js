@@ -6,6 +6,8 @@ const auth = {};
 
 auth.logIn = async (req, res) => {
   try {
+    console.log(req.body);
+
     const { email, password } = req.body;
 
     console.log(email, password);
@@ -20,7 +22,13 @@ auth.logIn = async (req, res) => {
     res.status(201).json({
       message: "User logged in successfully",
       success: true,
-      payload: { data: user, token: token },
+      payload: {
+        email: user.email,
+        name: user.name,
+        _id: user._id,
+        role: user.role,
+        token: token,
+      },
     });
   } catch (error) {
     res.status(500).json({

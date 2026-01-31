@@ -1,14 +1,17 @@
-import roleModel from "../models/role.model.js";
+import roleModel from "../models/role.models.js";
+import userModel from "../models/user.models.js";
+
 export const authPremiss = (permission) => {
   return async (req, res, next) => {
-    const role = await req.user.role;
+    const role = await userModel.findById(req.user._id);
+
     await roleModel
-      .findOne({ name: role })
+      .findOne({ name: role.role })
       .then((role) => {
-        if (role.permission.includes(permission)) {
+        if (role.permissions.includes(permission)) {
           next();
         } else {
-          res.status(401).json({ message: "Access denied for this role" });
+          res.status(401).json({ message: "No Permission for this role" });
         }
       })
       .catch((err) => {

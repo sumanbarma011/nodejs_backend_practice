@@ -27,7 +27,8 @@ userController.createUser = async (req, res) => {
   try {
     console.log("=========================");
 
-    const { name, email, password, dateOfBirth, address, gender } = req.body;
+    const { name, email, password, dateOfBirth, address, gender, role } =
+      req.body;
     console.log(req.file);
     if (
       !name ||
@@ -58,6 +59,7 @@ userController.createUser = async (req, res) => {
       dateOfBirth,
       address,
       gender,
+      role,
       profileImage: {
         url: req.file.path,
         publicId: req.file.filename,
@@ -139,29 +141,4 @@ userController.deleteUser = async (req, res) => {
       .json({ message: error.message || "Something went wrong" });
   }
 };
-// userController.updateUser = async (req, res) => {
-//   const id = req.params.id;
-//   const updatedUser = await userModel.findByIdAndUpdate(id, req.body, {
-//     new: true,
-//   });
-//   if (!req.file) {
-//     return res
-//       .status(400)
-//       .json({ message: "no file uploaded", success: false });
-//   }
-//   // delete the old image
-//   if (!updatedUser.profileImage.publicId) {
-//     await cloudinary.v2.uploader.destroy(updatedUser.profileImage.publicId);
-//   }
-
-//   // update new image
-//   updatedUser.profileImage = {
-//     url: req.file.path,
-//     publicId: req.file.filename,
-//   };
-//   await updatedUser.save();
-//   if (!updatedUser) {
-//     return res.status(404).json({ message: "User not found", success: false });
-//   }
-// };
 export default userController;
