@@ -21,7 +21,6 @@ postModelData.getPosts = async (req, res) => {
 postModelData.fetchPosts = async (req, res) => {
   try {
     const { title, description, postedBy } = req.body;
-    console.log(req.body);
 
     if (!title || !description || !postedBy) {
       res.status(409).json({ message: "All fields are required" });

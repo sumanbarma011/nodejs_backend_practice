@@ -25,7 +25,7 @@ userController.getAllUsers = async (req, res) => {
 
 userController.createUser = async (req, res) => {
   try {
-    console.log("=========================");
+    console.log("!!!!!!!!!!!!!!!!!");
 
     const { name, email, password, dateOfBirth, address, gender, role } =
       req.body;

@@ -5,6 +5,7 @@ import authController from "../controllers/auth.controller.js";
 import upload from "../middleware/fileUpload.middleware.js";
 import { authRole } from "../middleware/authRole.js";
 import { authPremiss } from "../middleware/authPremiss.js";
+import { validateUser } from "../middleware/validation.js";
 const router = express.Router();
 
 router.get("/", userController.getAllUsers);
